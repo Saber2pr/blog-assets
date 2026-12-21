@@ -1,0 +1,155 @@
+{
+  "images": {
+    "2026/12/agent-topology-snr.jpg": {
+      "output": "3664b62f7be30236eb00222a09f602f045cf470c848a11bdc91919b4a22977fc",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "5d5ef666af0fd33e24a05f820b929e128849e9210a6f2becab45faea90c511b8"
+    },
+    "2026/12/consumption-tax-retail-shift/header.jpg": {
+      "output": "0b5ba732ce5771ca8d7d359e2b110624f94a829bf9c80700406aa044b368e509",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "9ed62f4b67b9e998b9315c0943b1ea9f5cf5e12e2f449e9ceb346244cab0850a"
+    },
+    "2026/12/emotion-stable-ai/header.png": {
+      "output": "0d66a75eef8d0b744efbe318afe00de892bff4db90a53ba4bf5171230f77db05",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "51a288296a75ff10e03378418a522cac53b6d8781d558fda0bb8d061be9ec8a7"
+    },
+    "2026/12/no-tech-blog/01.png": {
+      "output": "d5906d42ad3545505200b559b77c777566422fdf59bba237313c980f799b07a7",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "730bb75786a4d33d2718226bab514a3724bbd47407ab100f794f387902d7e8a3"
+    },
+    "2026/12/no-tech-blog/02.png": {
+      "output": "4322d923f825149ac49ac9e327d5c87ee2bd77783153d29e82f8bb0d7f38f372",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "999696553e07bcb5c28327627bd2f51a88819d9675e3371b80296b14e4842197"
+    },
+    "2026/12/no-tech-blog/03.png": {
+      "output": "ea18de6427a978b74aa9d1080509febb0fa49175296ea63b770b272919711355",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "68c042b80a5061b82f01473b4c4a130654679103c1a0f76f56df338e1808908b"
+    },
+    "2026/12/no-tech-blog/04.png": {
+      "output": "eb791f1078020ba59711b8bb5d3db6b194f7eebd425d268b36e6bad3207b8033",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "c0df3edba114fdf0a07129b8d13cb3e48545008b52cd80ac6c15b35e7734bc69"
+    },
+    "2026/12/saber2pr-top-v2.ico": {
+      "output": "1eed956ef20b23bb80da02830d3019d8e13e314bdf14bce8cf2099c6c2be99e1",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "d76e5f034dfc8ccf9f34889fcaae3ee035e639b16fba244b28d1fc7ea70760ce"
+    },
+    "2026/12/works/2048.jpg": {
+      "output": "c4df01bf8d0c1bb9938140b78ed25a8725e67f7d744ea8182e2fe7f2f3e9eb28",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "3dbae75d3f9c2c364aa6a35cdb8c53d3ec410803fec352ebad5a3644276fcb8a"
+    },
+    "2026/12/works/houseblocks.jpg": {
+      "output": "b07a420b4bbb3a39ee90d4150fd3c5736072aa15d978babc048cd487fd3c5e03",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "b0d956100a5951fe281cbddd79b367778c0a7cc70381c1ac0ee549aeb7aeb9ed"
+    },
+    "2026/12/works/morandi.png": {
+      "output": "e6692cfc9e2da87f0637175a99aa2d4699e343ac59c272d29e86b5a7058ec995",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "71510ccb4ef82e6e2efebad859191735cfa1343314d34d47e1b343377cb9b7a8"
+    },
+    "2026/12/works/resume.png": {
+      "output": "e20f8b869cf20cf9aefafd2a87cd0ef6803ba9223aaf8231b18a6337a5a2451b",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "9764bf312b843c0459620154d9bd0d5d21d3d392f1f90fed260850941a2f65fa"
+    },
+    "2026/12/works/wiki-builder.png": {
+      "output": "b044d4f08e45511bf8cf5870cee3572ff6cf6851ff543514d4a086150486cd14",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "fb71170416b2648a8bf298a22e367751a5166709b8225848113ea1140b548e26"
+    },
+    "2026/12/youmu.jpeg": {
+      "output": "1e9eb5be94c21deb83c075f764f473ebcf87da9a88349fb801fedb891c4e996a",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "069d86f3b54e000683c26f7a46b6f2b97ae449b844dfb8c3124ef3a5eedd04ff"
+    },
+    "2026/12/zh-home/hero.jpg": {
+      "output": "2df82537b365ca99feed42550eb8bf9565489cfcd91e11e7d1284d64bdf04374",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "173b0a0ccb0a3a1bf1c681fd3bfd4cc8a23a47f4f553e5c5a0670eddd7da14aa"
+    }
+  },
+  "version": 1
+}
