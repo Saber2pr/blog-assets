@@ -1,0 +1,76 @@
+name: Generate compressed WebP images
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Serialize updates; never force-push generated files over newer source images.
+concurrency:
+  group: webp-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate conversion through the reusable Action
+        uses: Saber2pr/image-compressor@v1.0.0
+        with:
+          quality: '82'
+          max-dimension: '2048'
+          manifest: .github/webp-manifest.json
+
+  generate:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Generate compressed WebP copies
+        uses: Saber2pr/image-compressor@v1.0.0
+        with:
+          quality: '82'
+          max-dimension: '2048'
+          manifest: .github/webp-manifest.json
+          stage: 'true'
+      - name: Commit generated files when changed
+        run: |
+          set -euo pipefail
+          if git diff --cached --quiet; then
+            echo 'All WebP images are already up to date.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: generate compressed WebP images'
+          git push origin HEAD:main
+      # GITHUB_TOKEN bot commits do not automatically trigger legacy Pages.
+      # Also runs when conversion was a no-op, so a failed build request can be retried.
+      - name: Ensure Pages builds the generated commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current=$(git rev-parse HEAD)
+          latest=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest")
+          if jq -e --arg sha "$current" '.commit == $sha and (.status == "built" or .status == "building" or .status == "queued")' <<< "$latest" > /dev/null; then
+            echo 'Pages already built or queued this commit.'
+          else
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          fi
