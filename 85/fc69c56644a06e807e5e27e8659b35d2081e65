@@ -1,0 +1,22 @@
+.github/workflows/webp.yml
+  s_1cae13d6ddc4e7::t_e80b3c79bee0ee 25-26,28-30,45-46,48-51
+README.md
+  s_1cae13d6ddc4e7::t_524815489f115b 11
+  s_1cae13d6ddc4e7::t_e80b3c79bee0ee 30,32-38,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "85fc69c56644a06e807e5e27e8659b35d2081e65",
+  "prompts": {},
+  "sessions": {
+    "s_1cae13d6ddc4e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2356e-9ca5-7732-9d4e-c339be8d2c8a",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "muhai <muhai.li@tuya.com>"
+    }
+  }
+}
