@@ -8,7 +8,7 @@ GitHub Pages URL:
 
 ## 自动生成压缩 WebP
 
-向 `main` 上传图片后，**Generate compressed WebP images** Action 会自动生成 WebP 副本，提交回仓库，并确保 GitHub Pages 构建生成后的提交。也可在 Actions 中手动运行。PR 只运行测试和试转，不提交文件或部署。
+向 `main` 上传图片后，**Generate compressed WebP images** 工作流通过独立的 [Saber2pr/image-compressor](https://github.com/Saber2pr/image-compressor) Action 自动生成 WebP 副本，提交回仓库，并确保 GitHub Pages 构建生成后的提交。也可在 Actions 中手动运行。PR 只试转验证，不提交文件或部署。
 
 原图和已有的 `.webp` 保留，不会替换博客里的图片链接。输出保留原扩展名，避免同名 PNG/JPG 冲突，例如：
 
@@ -27,16 +27,18 @@ GitHub Pages URL:
 
 所有步骤使用仓库自带的 `GITHUB_TOKEN`，不需要配置额外 Secret。生成任务需要 `contents: write` 和 `pages: write`。机器人提交不会自动触发后续工作流，因此任务会在必要时显式请求现有的分支式 Pages 构建；没有更改 Pages 的发布来源。
 
-脚本位于 `.github/scripts/generate_webp.py`，依赖固定在 `.github/requirements-images.txt`，测试在 `.github/scripts/test_generate_webp.py`。在仓库根目录运行：
+压缩实现和测试统一由独立的 image-compressor 仓库维护，本站只保留提交和 Pages 刷新逻辑。固定引用 v1.0.0，可在 `.github/workflows/webp.yml` 调整质量和最长边：
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r .github/requirements-images.txt
-.venv/bin/python -m unittest discover -s .github/scripts -p 'test_*.py' -v
-.venv/bin/python .github/scripts/generate_webp.py
+```yaml
+- uses: Saber2pr/image-compressor@v1.0.0
+  with:
+    quality: '82'
+    max-dimension: '2048'
+    manifest: .github/webp-manifest.json
+    stage: 'true'
 ```
 
-压缩参数集中在脚本的 `SETTINGS`，修改后会使现有副本重新生成。Action 日志和步骤总结会输出转换数量、原始体积、WebP 体积和节省比例。网站访问时如仍命中旧缓存，以 Pages 实际发布和 Cloudflare 缓存状态为准；本任务不清理 Cloudflare。
+`stage: true` 只暂存副本和清单，后续 commit、push 及 Pages 发布由本站工作流执行。Action 输出转换数量、原始体积、WebP 体积和节省比例；其他仓库也可直接引用。网站访问时如仍命中旧缓存，以 Pages 实际发布和 Cloudflare 缓存状态为准；本任务不清理 Cloudflare。
 
 ## 2026/12
 

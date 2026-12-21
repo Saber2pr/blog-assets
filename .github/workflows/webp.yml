@@ -22,15 +22,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - name: Validate conversion through the reusable Action
+        uses: Saber2pr/image-compressor@v1.0.0
         with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: .github/requirements-images.txt
-      - run: python -m pip install -r .github/requirements-images.txt
-      - run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
-      - name: Validate conversion of all tracked images
-        run: python .github/scripts/generate_webp.py
+          quality: '82'
+          max-dimension: '2048'
+          manifest: .github/webp-manifest.json
 
   generate:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -45,13 +42,13 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - name: Generate compressed WebP copies
+        uses: Saber2pr/image-compressor@v1.0.0
         with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: .github/requirements-images.txt
-      - run: python -m pip install -r .github/requirements-images.txt
-      - run: python .github/scripts/generate_webp.py --stage
+          quality: '82'
+          max-dimension: '2048'
+          manifest: .github/webp-manifest.json
+          stage: 'true'
       - name: Commit generated files when changed
         run: |
           set -euo pipefail
