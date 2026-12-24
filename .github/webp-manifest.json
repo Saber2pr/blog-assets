@@ -130,6 +130,16 @@
       },
       "source": "fb71170416b2648a8bf298a22e367751a5166709b8225848113ea1140b548e26"
     },
+    "2026/12/youmu-enter.gif": {
+      "output": "b2766e244d9e99a483163658f58192312bfba15d1f0dd3902d948387139391a2",
+      "settings": {
+        "max_edge": 2048,
+        "method": 6,
+        "quality": 82,
+        "version": 1
+      },
+      "source": "e770c11426f6dcb029f04c1eadaf342cb6e3569f60a3c55a9550db002369bd9a"
+    },
     "2026/12/youmu.jpeg": {
       "output": "1e9eb5be94c21deb83c075f764f473ebcf87da9a88349fb801fedb891c4e996a",
       "settings": {
